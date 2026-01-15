@@ -1,5 +1,7 @@
-import socketio
 import eventlet
+eventlet.monkey_patch()
+
+import socketio
 import random
 import time
 import os
