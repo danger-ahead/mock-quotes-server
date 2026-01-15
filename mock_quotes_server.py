@@ -39,21 +39,29 @@ def get_mock_quote(ticker):
 
 # Background thread to emit quotes
 def emit_quotes():
+    print("Background task started")
     while True:
         sio.sleep(1)
         # Iterate over all sessions and their subscriptions
+        if subscriptions:
+            print(f"Emitting for {len(subscriptions)} sessions")
         for sid, tickers in list(subscriptions.items()):
+            if not tickers:
+                continue
+            print(f"Processing subscription for {sid} with {len(tickers)} tickers")
             for ticker in tickers:
                 quote = get_mock_quote(ticker)
 
                 # Emit to the specific client
                 # Using namespace '/quotes' as implied by the Dart client connecting to url/quotes
                 try:
+                    print(f"Emitting {ticker} to {sid}")
                     sio.emit('quote', quote, room=sid, namespace='/quotes')
                 except Exception as e:
                     print(f"Error emitting to {sid}: {e}")
 
 # Start the background task
+print("Starting background task...")
 sio.start_background_task(emit_quotes)
 
 @sio.event(namespace='/quotes')
