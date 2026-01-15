@@ -2,7 +2,7 @@ import socketio
 import eventlet
 import random
 import time
-import json
+import os
 from flask import Flask, jsonify
 
 # Create a Socket.IO server
@@ -98,5 +98,6 @@ def get_token():
     })
 
 if __name__ == '__main__':
-    print('Starting Mock US Equity Quote Server on port 8080...')
-    eventlet.wsgi.server(eventlet.listen(('', 8080)), app)
+    port = int(os.environ.get('PORT', 8000))
+    print(f'Starting Mock US Equity Quote Server on port {port}...')
+    eventlet.wsgi.server(eventlet.listen(('', port)), app)
